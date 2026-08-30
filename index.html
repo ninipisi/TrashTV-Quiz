@@ -233,6 +233,9 @@
     transform: rotate(-1deg);
     margin: 4px auto 6px;
     max-width: 320px;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .photo-frame img{
     display:block;
@@ -241,6 +244,11 @@
     object-fit: cover;
     object-position: center 20%;
     background:#3a2a3d;
+    -webkit-touch-callout: none; /* iOS: kein "Bild sichern"-Menü bei Long-Press */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none; /* verhindert Drag & Kontextmenü-Trigger komplett */
   }
   .flash-overlay{
     position:absolute; inset:0;
@@ -509,6 +517,144 @@ const CELEBS = [
     img: "https://commons.wikimedia.org/wiki/Special:FilePath/Natascha Ochsenknecht - Hart aber fair - 2019-09-23 (cropped).jpg?width=700",
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Natascha_Ochsenknecht_-_Hart_aber_fair_-_2019-09-23_(cropped).jpg",
     sourceLabel: "Wikimedia Commons · Foto: Raimond Spekking · CC BY-SA 4.0"
+  },
+  {
+    name: "Sarah Knappik",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sarah knappik kinderlachengala.jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sarah_knappik_kinderlachengala.jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Promiflash · CC BY-SA 3.0"
+  },
+  {
+    name: "Cora Schumacher",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/2016-02-01 436 Cora Schumacher.JPG?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:2016-02-01_436_Cora_Schumacher.JPG",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 3.0"
+  },
+  {
+    name: "Micaela Schäfer",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/14-10-16 Venus-Verleihung Micaela Schäfer 01.jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:14-10-16_Venus-Verleihung_Micaela_Sch%C3%A4fer_01.jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Achim Raschka · CC BY-SA 3.0/4.0"
+  },
+  {
+    name: "Yvonne Woelke",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Yvonne Woelke (2021).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Yvonne_Woelke_(2021).jpg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Georgina Fleur",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Georgina Fleur - offizielles Wiegen, Promiboxen 2013.JPG?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Georgina_Fleur_-_offizielles_Wiegen,_Promiboxen_2013.JPG",
+    sourceLabel: "Wikimedia Commons · CC BY-SA"
+  },
+  {
+    name: "Sam Dylan",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sam Dylan - Iconic Drama Frühjahrstour Oldenburg (1).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Sam_Dylan_-_Iconic_Drama_Fr%C3%BChjahrstour_Oldenburg_(1).jpeg",
+    sourceLabel: "Wikimedia Commons · CC0"
+  },
+  {
+    name: "Walentina Doronina",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Walentina Doronina Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Walentina_Doronina_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Katja Krasavice",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Katja Krasavice Bildrenntag 2024 (04).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Katja_Krasavice_Bildrenntag_2024_(04).jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Eva Benetatou",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Eva Benetatou Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Eva_Benetatou_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Kate Merlan",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kate Merlan Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kate_Merlan_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Jenny Elvers",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Jenny Elvers Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jenny_Elvers_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Marie Wegener",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Marie Wegener Bildrenntag 2024 (1).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Marie_Wegener_Bildrenntag_2024_(1).jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Stephen Dürr",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Stephen Dürr Bildrenntag 2024 (3).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Stephen_D%C3%BCrr_Bildrenntag_2024_(3).jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Julian F. M. Stoeckel",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Julian F. M. Stoeckel Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Julian_F._M._Stoeckel_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Manuel Flickinger",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Manuel Flickinger Bildrenntag 2024 (1).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Manuel_Flickinger_Bildrenntag_2024_(1).jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Jasmin Herren",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Jasmin Herren Bildrenntag 2024 (1).jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jasmin_Herren_Bildrenntag_2024_(1).jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Kevin Platzer",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kevin „Flocke“ Platzer Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Kevin_%E2%80%9EFlocke%E2%80%9C_Platzer_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Cecilia Asoro",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cecilia Asoro Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cecilia_Asoro_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Christin Okpara",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Christin Okpara Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Christin_Okpara_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Daniele Negroni",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Daniele Negroni Bildrenntag 2024.jpeg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Daniele_Negroni_Bildrenntag_2024.jpeg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA 4.0"
+  },
+  {
+    name: "Alessandra Meyer-Wölden",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Alessandra-Pocher.jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/Category:Alessandra_Meyer-W%C3%B6lden",
+    sourceLabel: "Wikimedia Commons · Foto: Michael Schilling · CC BY-SA 3.0"
+  },
+  {
+    name: "Cheyenne Ochsenknecht",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Cheyenne Ochsenknecht (2008).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Cheyenne_Ochsenknecht_(2008).jpg",
+    sourceLabel: "Wikimedia Commons · CC BY-SA"
+  },
+  {
+    name: "Melanie Müller",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Melanie Müller - 2024110191927 2024-04-19 Radio Regenbogen Award 2024 - Sven - 1D X MK II - 0346 - AK8I4602 (cropped).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/Category:Melanie_M%C3%BCller",
+    sourceLabel: "Wikimedia Commons · Foto: Sven · CC BY-SA"
   }
 ];
 
@@ -544,6 +690,14 @@ function shuffle(arr){
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+// Zieht pro Runde eine zufällige Teilmenge aus dem Promi-Pool,
+// damit nicht bei jedem Durchgang exakt dieselben Personen drankommen.
+function drawRound(){
+  const poolSize = CELEBS.length;
+  const roundSize = Math.min(10, poolSize); // max. 10 Fragen pro Runde
+  return shuffle(CELEBS.map((_, i) => i)).slice(0, roundSize);
 }
 
 function normalize(str){
@@ -594,7 +748,7 @@ function renderStart(){
   });
 
   startBtn.addEventListener("click", () => {
-    state.order = shuffle(CELEBS.map((_, i) => i));
+    state.order = drawRound();
     state.index = 0;
     state.score = 0;
     state.results = [];
@@ -619,7 +773,7 @@ function renderQuestion(){
 
     <div class="photo-frame">
       <span class="who-tag">Exklusiv!</span>
-      <img id="celebImg" src="${celeb.img}" alt="Foto eines deutschen Trash-TV-Promis">
+      <img id="celebImg" src="${celeb.img}" alt="Foto eines deutschen Trash-TV-Promis" draggable="false" oncontextmenu="return false">
       <div class="flash-overlay" id="flashOverlay"></div>
     </div>
     <div class="source-line">
@@ -633,6 +787,15 @@ function renderQuestion(){
   `;
 
   const answerArea = document.getElementById("answerArea");
+
+  // Schummelschutz: Rechtsklick/Kontextmenü auf dem Foto komplett sperren
+  // (verhindert "Bild in neuem Tab öffnen" / "Bild speichern unter", da der
+  // Dateiname des Fotos den Namen der Person verraten würde)
+  const photoFrame = document.querySelector(".photo-frame");
+  if(photoFrame){
+    photoFrame.addEventListener("contextmenu", e => e.preventDefault());
+    photoFrame.addEventListener("dragstart", e => e.preventDefault());
+  }
 
   if(state.level === "easy"){
     renderMultipleChoice(answerArea, celeb);
@@ -813,7 +976,7 @@ function renderResult(){
 
   document.getElementById("restartBtn").addEventListener("click", () => {
     const lvl = state.level;
-    state.order = shuffle(CELEBS.map((_, i) => i));
+    state.order = drawRound();
     state.index = 0;
     state.score = 0;
     state.results = [];
