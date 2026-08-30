@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wer ist das Sternchen?! – Das Trash-TV-Quiz</title>
+<meta name="description" content="Erkennst du die deutschen Trash-TV-Promis? Teste dein Wissen in zwei Schwierigkeitsstufen.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #171018;
+    --bg-2: #241726;
+    --card: #2b1b2e;
+    --cream: #fbeee0;
+    --cream-dim: #d9c8ce;
+    --pink: #f0138a;
+    --pink-2: #ff4fb0;
+    --gold: #f5c518;
+    --green: #7ed957;
+    --red: #ff4d5e;
+    --line: rgba(251,238,224,0.14);
+    --shadow: 0 18px 40px rgba(0,0,0,0.45);
+    --radius: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background: radial-gradient(1200px 800px at 15% -10%, #3a1330 0%, transparent 60%),
+                radial-gradient(1000px 700px at 110% 10%, #1c2b3a 0%, transparent 55%),
+                var(--bg);
+    color: var(--cream);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  .mono{ font-family: 'Space Mono', monospace; }
+
+  a{ color: var(--gold); }
+
+  ::selection{ background: var(--pink); color: white; }
+
+  .wrap{
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 18px 70px;
+    position: relative;
+  }
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{
+    text-align:center;
+    padding: 10px 0 26px;
+  }
+  .kicker{
+    display:inline-block;
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(245,197,24,0.1);
+    border: 1px solid rgba(245,197,24,0.35);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1.title{
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 9vw, 3.6rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--cream) 0%, var(--cream) 55%, var(--pink-2) 140%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.25);
+    transform: rotate(-1.2deg);
+  }
+  .title .exclaim{ color: var(--pink); -webkit-text-fill-color: var(--pink); }
+  .subtitle{
+    margin-top: 12px;
+    color: var(--cream-dim);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .subtitle b{ color: var(--cream); }
+
+  /* torn paper divider */
+  .torn{
+    height: 14px;
+    margin: 22px 0;
+    background:
+      linear-gradient(135deg, transparent 6px, var(--line) 6px) 0 0/16px 14px repeat-x,
+      linear-gradient(-135deg, transparent 6px, var(--line) 6px) 0 0/16px 14px repeat-x;
+    background-color: transparent;
+    opacity: 0.5;
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background: linear-gradient(180deg, var(--card), #221527);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; inset:0;
+    background: radial-gradient(500px 200px at 100% 0%, rgba(240,19,138,0.10), transparent 60%);
+    pointer-events:none;
+  }
+
+  /* ---------- START SCREEN ---------- */
+  .pill-row{
+    display:flex; gap:10px; margin-top: 8px;
+  }
+  .level-btn{
+    flex:1;
+    background: rgba(251,238,224,0.04);
+    border: 2px solid var(--line);
+    color: var(--cream);
+    padding: 16px 12px;
+    border-radius: 14px;
+    cursor:pointer;
+    text-align:left;
+    transition: border-color .15s ease, transform .1s ease, background .15s ease;
+    font-family:inherit;
+  }
+  .level-btn:hover{ transform: translateY(-1px); }
+  .level-btn .lvl-name{
+    font-family:'Archivo Black', sans-serif;
+    font-size: 15px;
+    display:flex; align-items:center; gap:8px;
+    margin-bottom: 4px;
+  }
+  .level-btn .lvl-desc{
+    font-size: 12.5px;
+    color: var(--cream-dim);
+    line-height:1.4;
+  }
+  .level-btn.selected{
+    border-color: var(--pink);
+    background: rgba(240,19,138,0.14);
+    box-shadow: 0 0 0 3px rgba(240,19,138,0.15);
+  }
+  .level-btn.selected .lvl-name{ color: var(--pink-2); }
+
+  .big-btn{
+    display:block;
+    width:100%;
+    margin-top: 20px;
+    background: linear-gradient(180deg, var(--pink-2), var(--pink));
+    color: white;
+    border: none;
+    font-family:'Archivo Black', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding: 16px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(240,19,138,0.35);
+    transition: transform .1s ease, box-shadow .15s ease;
+  }
+  .big-btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px rgba(240,19,138,0.45); }
+  .big-btn:active{ transform: translateY(0); }
+  .big-btn:disabled{ opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .ghost-btn{
+    display:block;
+    width:100%;
+    margin-top: 12px;
+    background: transparent;
+    color: var(--cream-dim);
+    border: 1px solid var(--line);
+    font-family:'Space Mono', monospace;
+    font-size: 13px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .ghost-btn:hover{ color: var(--cream); border-color: rgba(251,238,224,0.3); }
+
+  /* ---------- QUIZ SCREEN ---------- */
+  .quiz-top{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom: 16px;
+    font-family:'Space Mono', monospace;
+    font-size: 12.5px;
+    color: var(--cream-dim);
+  }
+  .quiz-top .badge{
+    background: rgba(245,197,24,0.12);
+    border: 1px solid rgba(245,197,24,0.3);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .progress-track{
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(251,238,224,0.08);
+    overflow:hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--gold), var(--pink-2));
+    border-radius: 999px;
+    transition: width .35s ease;
+  }
+
+  .photo-frame{
+    position:relative;
+    border-radius: 14px;
+    overflow:hidden;
+    background: #000;
+    border: 6px solid var(--cream);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.5);
+    transform: rotate(-1deg);
+    margin: 4px auto 6px;
+    max-width: 320px;
+  }
+  .photo-frame img{
+    display:block;
+    width:100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: center 20%;
+    background:#3a2a3d;
+  }
+  .flash-overlay{
+    position:absolute; inset:0;
+    background: white;
+    opacity:0;
+    pointer-events:none;
+  }
+  .flash-overlay.flashing{
+    animation: flashpop .5s ease-out;
+  }
+  @keyframes flashpop{
+    0%{ opacity:0; }
+    12%{ opacity:0.9; }
+    100%{ opacity:0; }
+  }
+  .who-tag{
+    position:absolute;
+    top:10px; left:-32px;
+    background: var(--pink);
+    color:white;
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing:0.08em;
+    padding: 4px 38px;
+    transform: rotate(-38deg);
+    text-transform:uppercase;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+
+  .source-line{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    margin: 4px 0 22px;
+    line-height:1.5;
+  }
+  .source-line a{ color: var(--cream-dim); text-decoration: underline; text-decoration-color: rgba(245,197,24,0.5); }
+  .source-line a:hover{ color: var(--gold); }
+
+  .question-label{
+    font-family:'Archivo Black', sans-serif;
+    font-size: 16px;
+    text-align:center;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  /* MC options */
+  .options{
+    display:grid;
+    gap: 10px;
+  }
+  .option{
+    background: rgba(251,238,224,0.045);
+    border: 2px solid var(--line);
+    color: var(--cream);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-align:left;
+    cursor:pointer;
+    transition: all .12s ease;
+    font-family:inherit;
+  }
+  .option:hover:not(:disabled){ border-color: rgba(255,255,255,0.35); transform: translateX(2px); }
+  .option:disabled{ cursor:default; }
+  .option.correct{
+    border-color: var(--green);
+    background: rgba(126,217,87,0.16);
+    color: #d5ffc4;
+  }
+  .option.wrong{
+    border-color: var(--red);
+    background: rgba(255,77,94,0.16);
+    color: #ffd3d7;
+  }
+
+  /* Profi text input */
+  .profi-warning{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    background: rgba(255,77,94,0.08);
+    border: 1px dashed rgba(255,77,94,0.4);
+    color: #ffb9c0;
+    font-family:'Space Mono', monospace;
+    font-size: 11.5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    line-height:1.5;
+  }
+  .profi-input{
+    width:100%;
+    background: rgba(0,0,0,0.25);
+    border: 2px solid var(--line);
+    color: var(--cream);
+    font-family:'Inter', sans-serif;
+    font-size: 16px;
+    font-weight:600;
+    padding: 15px 16px;
+    border-radius: 12px;
+    outline:none;
+    transition: border-color .15s ease;
+  }
+  .profi-input:focus{ border-color: var(--pink-2); }
+  .profi-input.correct{ border-color: var(--green); background: rgba(126,217,87,0.1); }
+  .profi-input.wrong{ border-color: var(--red); background: rgba(255,77,94,0.1); }
+  .profi-input:disabled{ opacity: 0.85; }
+
+  .answer-reveal{
+    margin-top:10px;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    color: var(--cream-dim);
+  }
+  .answer-reveal b{ color: var(--gold); }
+
+  .feedback-banner{
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-family:'Archivo Black', sans-serif;
+    font-size: 13.5px;
+    text-align:center;
+    display:none;
+  }
+  .feedback-banner.show{ display:block; }
+  .feedback-banner.correct{ background: rgba(126,217,87,0.16); color:#d5ffc4; border:1px solid rgba(126,217,87,0.4); }
+  .feedback-banner.wrong{ background: rgba(255,77,94,0.16); color:#ffd3d7; border:1px solid rgba(255,77,94,0.4); }
+
+  /* ---------- RESULT SCREEN ---------- */
+  .result-stamp{
+    width: 118px; height:118px;
+    margin: 4px auto 18px;
+    border-radius: 50%;
+    border: 4px dashed var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    transform: rotate(-8deg);
+    font-family:'Anton', sans-serif;
+    font-size: 34px;
+    color: var(--gold);
+    background: rgba(245,197,24,0.06);
+  }
+  .score-line{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    color: var(--cream-dim);
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .result-title{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    text-align:center;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height:1.05;
+    color: var(--pink-2);
+    margin: 6px 0 14px;
+  }
+  .result-text{
+    text-align:center;
+    font-size:15px;
+    line-height:1.6;
+    color: var(--cream);
+  }
+
+  .recap{
+    margin-top: 22px;
+    display:grid;
+    gap:8px;
+  }
+  .recap-item{
+    display:flex; align-items:center; gap:10px;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(251,238,224,0.035);
+  }
+  .recap-item .dot{
+    width:20px; height:20px; flex:0 0 20px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 12px;
+    color:white;
+  }
+  .recap-item .dot.ok{ background: var(--green); }
+  .recap-item .dot.no{ background: var(--red); }
+  .recap-item .who{ font-weight:700; }
+  .recap-item .given{ color: var(--cream-dim); font-family:'Space Mono', monospace; font-size: 11.5px; }
+
+  footer{
+    text-align:center;
+    margin-top: 30px;
+    color: var(--cream-dim);
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    line-height:1.6;
+    opacity: 0.7;
+  }
+
+  .hidden{ display:none !important; }
+
+  @media (max-width:400px){
+    .pill-row{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <span class="kicker">📸 Boulevard-Ausgabe · Sonderheft</span>
+    <h1 class="title">Wer ist das<span class="exclaim">?!</span></h1>
+    <p class="subtitle">Das große <b>Trash-TV-Erkennungsquiz</b>. Reality-Sternchen, Dschungel-Legenden & Container-Ikonen — erkennst du sie alle?</p>
+  </div>
+
+  <div class="card" id="app"></div>
+
+  <footer>
+    Bildquellen: Wikimedia&nbsp;Commons (CC BY-SA) — Autor &amp; Lizenz jeweils unter dem Foto verlinkt.<br>
+    Es werden keine Bilder auf diesem Server gespeichert, sondern direkt von Wikimedia Commons eingebunden.
+  </footer>
+</div>
+
+<script>
+/* =========================================================
+   DATEN: Trash-TV-Promis mit frei lizenzierten Commons-Fotos
+   ========================================================= */
+const CELEBS = [
+  {
+    name: "Daniela Katzenberger",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Daniela-Katzenberger-(MS1411200079).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Daniela-Katzenberger-(MS1411200079).jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Michael Schilling · CC BY-SA 3.0"
+  },
+  {
+    name: "Willi Herren",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Willi Herren Auftritt Paguera August 2011 by Zeno Bresson.jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Willi_Herren_Auftritt_Paguera_August_2011_by_Zeno_Bresson.jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Zeno Bresson · CC BY-SA"
+  },
+  {
+    name: "Evelyn Burdecki",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/2023-09-28-Evelyn Burdecki-Deutscher Fernsehpreis 2023 -9907 (cropped).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:2023-09-28-Evelyn_Burdecki-Deutscher_Fernsehpreis_2023_-9907_(cropped).jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Superbass · CC BY-SA 4.0"
+  },
+  {
+    name: "Jenny Frankhauser",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Jenny Frankhauser im Weserpark Bremen5.JPG?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Jenny_Frankhauser_im_Weserpark_Bremen5.JPG",
+    sourceLabel: "Wikimedia Commons · CC BY-SA"
+  },
+  {
+    name: "Gina-Lisa Lohfink",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Gina-Lisa Lohfink by Zeno-Bresson.jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Gina-Lisa_Lohfink_by_Zeno-Bresson.jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Zeno Bresson · CC BY-SA 3.0"
+  },
+  {
+    name: "Natascha Ochsenknecht",
+    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Natascha Ochsenknecht - Hart aber fair - 2019-09-23 (cropped).jpg?width=700",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Natascha_Ochsenknecht_-_Hart_aber_fair_-_2019-09-23_(cropped).jpg",
+    sourceLabel: "Wikimedia Commons · Foto: Raimond Spekking · CC BY-SA 4.0"
+  }
+];
+
+// Zusätzliche Namen aus dem Trash-TV-Kosmos für die Multiple-Choice-Ablenker
+// (nur als Text verwendet, keine Bilder nötig)
+const DECOY_POOL = [
+  "Sarah Knappik", "Georgina Fleur", "Sam Dylan", "Elena Miras", "Walentina Doronina",
+  "Mike Heiter", "Kim Virginia Hartung", "Jay Khan", "Yeliz Koç", "Iris Klein",
+  "Katja Krasavice", "Cora Schumacher", "Micaela Schäfer", "Chethrin Schulze",
+  "Sophia Vegas", "Kader Loth", "Désirée Nick", "Matthias Mangiapane"
+];
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let state = {
+  level: null,        // "easy" | "pro"
+  order: [],          // shuffelte Reihenfolge der CELEBS-Indizes
+  index: 0,
+  score: 0,
+  results: []          // { name, given, ok }
+};
+
+const app = document.getElementById("app");
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function normalize(str){
+  return str
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+function pickOptions(correctName){
+  const decoys = shuffle(DECOY_POOL.filter(n => n !== correctName)).slice(0, 3);
+  return shuffle([correctName, ...decoys]);
+}
+
+/* =========================================================
+   RENDER: START SCREEN
+   ========================================================= */
+function renderStart(){
+  state = { level: null, order: [], index: 0, score: 0, results: [] };
+
+  app.innerHTML = `
+    <div class="question-label" style="text-align:left; margin-bottom:14px;">Wähle deine Stufe</div>
+
+    <div class="pill-row">
+      <button class="level-btn" data-level="easy">
+        <div class="lvl-name">🔰 Anfänger</div>
+        <div class="lvl-desc">4 Antwortmöglichkeiten zur Auswahl. Perfekt zum Einstieg in die Welt des guten schlechten Fernsehens.</div>
+      </button>
+      <button class="level-btn" data-level="pro">
+        <div class="lvl-name">🏆 Profi</div>
+        <div class="lvl-desc">Name selbst eintippen – auf den Buchstaben genau. Copy &amp; Paste ist gesperrt, Ehrensache!</div>
+      </button>
+    </div>
+
+    <button class="big-btn" id="startBtn" disabled>Quiz starten</button>
+  `;
+
+  const levelBtns = app.querySelectorAll(".level-btn");
+  const startBtn = app.querySelector("#startBtn");
+
+  levelBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      levelBtns.forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.level = btn.dataset.level;
+      startBtn.disabled = false;
+    });
+  });
+
+  startBtn.addEventListener("click", () => {
+    state.order = shuffle(CELEBS.map((_, i) => i));
+    state.index = 0;
+    state.score = 0;
+    state.results = [];
+    renderQuestion();
+  });
+}
+
+/* =========================================================
+   RENDER: QUESTION
+   ========================================================= */
+function renderQuestion(){
+  const total = state.order.length;
+  const celeb = CELEBS[state.order[state.index]];
+  const pct = Math.round((state.index / total) * 100);
+
+  app.innerHTML = `
+    <div class="quiz-top">
+      <span>Frage ${state.index + 1} / ${total}</span>
+      <span class="badge">${state.level === "easy" ? "🔰 Anfänger" : "🏆 Profi"} · ${state.score} Punkte</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+    <div class="photo-frame">
+      <span class="who-tag">Exklusiv!</span>
+      <img id="celebImg" src="${celeb.img}" alt="Foto eines deutschen Trash-TV-Promis">
+      <div class="flash-overlay" id="flashOverlay"></div>
+    </div>
+    <div class="source-line">
+      Bildquelle: <a href="${celeb.sourceUrl}" target="_blank" rel="noopener noreferrer">${celeb.sourceLabel}</a>
+    </div>
+
+    <div class="question-label">Wer ist dieses Reality-Sternchen?</div>
+
+    <div id="answerArea"></div>
+    <div class="feedback-banner" id="feedbackBanner"></div>
+  `;
+
+  const answerArea = document.getElementById("answerArea");
+
+  if(state.level === "easy"){
+    renderMultipleChoice(answerArea, celeb);
+  } else {
+    renderProfiInput(answerArea, celeb);
+  }
+}
+
+function renderMultipleChoice(container, celeb){
+  const options = pickOptions(celeb.name);
+  container.innerHTML = `<div class="options">${
+    options.map(opt => `<button class="option" data-name="${opt}">${opt}</button>`).join("")
+  }</div>`;
+
+  const buttons = container.querySelectorAll(".option");
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.disabled = true);
+      const given = btn.dataset.name;
+      const ok = given === celeb.name;
+
+      btn.classList.add(ok ? "correct" : "wrong");
+      if(!ok){
+        buttons.forEach(b => { if(b.dataset.name === celeb.name) b.classList.add("correct"); });
+      }
+
+      handleAnswer(celeb, given, ok);
+    });
+  });
+}
+
+function renderProfiInput(container, celeb){
+  container.innerHTML = `
+    <div class="profi-warning">
+      🚫 <span><b>Schummelschutz aktiv:</b> Einfügen (Copy &amp; Paste) ist in diesem Feld deaktiviert. Tippfehler zählen als nicht korrekt!</span>
+    </div>
+    <input type="text" class="profi-input" id="profiInput" placeholder="Vollständiger Name…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false">
+    <button class="big-btn" id="profiSubmit" style="margin-top:14px;">Antwort abschicken</button>
+    <div class="answer-reveal hidden" id="answerReveal"></div>
+  `;
+
+  const input = document.getElementById("profiInput");
+  const submitBtn = document.getElementById("profiSubmit");
+
+  // Schummelschutz: kein Paste, kein Drop, kein Rechtsklick-Menü
+  ["paste", "drop"].forEach(evt => {
+    input.addEventListener(evt, e => e.preventDefault());
+  });
+  input.addEventListener("contextmenu", e => e.preventDefault());
+  input.addEventListener("keydown", e => {
+    const key = e.key.toLowerCase();
+    if((e.ctrlKey || e.metaKey) && (key === "v" || key === "insert")){
+      e.preventDefault();
+    }
+  });
+
+  input.addEventListener("keydown", e => {
+    if(e.key === "Enter"){
+      e.preventDefault();
+      submitBtn.click();
+    }
+  });
+
+  submitBtn.addEventListener("click", () => {
+    const given = input.value.trim();
+    if(given.length === 0){
+      input.focus();
+      return;
+    }
+    input.disabled = true;
+    submitBtn.disabled = true;
+
+    const ok = normalize(given) === normalize(celeb.name);
+    input.classList.add(ok ? "correct" : "wrong");
+
+    const reveal = document.getElementById("answerReveal");
+    reveal.classList.remove("hidden");
+    reveal.innerHTML = ok
+      ? `✅ Richtig getippt!`
+      : `❌ Deine Antwort: <b>${given || "(leer)"}</b><br>Richtig wäre gewesen: <b>${celeb.name}</b>`;
+
+    handleAnswer(celeb, given, ok);
+  });
+}
+
+function handleAnswer(celeb, given, ok){
+  if(ok) state.score++;
+  state.results.push({ name: celeb.name, given, ok });
+
+  // Blitzlicht-Effekt
+  const flash = document.getElementById("flashOverlay");
+  if(flash){
+    flash.classList.remove("flashing");
+    void flash.offsetWidth; // reflow, damit die Animation neu startet
+    flash.classList.add("flashing");
+  }
+
+  const banner = document.getElementById("feedbackBanner");
+  banner.classList.add("show", ok ? "correct" : "wrong");
+  banner.textContent = ok ? "🎉 Volltreffer! Blitzlichtgewitter für dich!" : "📸 Verwackelt – das war nicht das richtige Sternchen.";
+
+  // Weiter-Button anhängen
+  const nextBtn = document.createElement("button");
+  nextBtn.className = "big-btn";
+  nextBtn.style.marginTop = "14px";
+  nextBtn.textContent = (state.index + 1 < state.order.length) ? "Nächste Frage →" : "Ergebnis anzeigen →";
+  nextBtn.addEventListener("click", () => {
+    state.index++;
+    if(state.index < state.order.length){
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  });
+  document.getElementById("app").appendChild(nextBtn);
+}
+
+/* =========================================================
+   RENDER: RESULT SCREEN
+   ========================================================= */
+function getVerdict(pct){
+  if(pct === 100){
+    return {
+      title: "Trash-TV-Legende!",
+      text: "Du bist ein richtiger Trash-TV-Profi! Du hast ALLE Reality-Sternchen erkannt! Ehrenmitgliedschaft im Dschungelcamp-Kabinett ist dir hiermit verliehen — RTL2 sollte dich glatt als Stargast buchen."
+    };
+  }
+  if(pct >= 80){
+    return {
+      title: "Fast lückenlose Boulevard-Bildung",
+      text: "Respekt! Da hat wohl jemand keine Ausgabe der Yellow Press verpasst. Ein, zwei Gesichter waren tricky — aber im Sommerhaus der Stars hättest du locker überlebt."
+    };
+  }
+  if(pct >= 50){
+    return {
+      title: "Solide Couch-Potato-Quote",
+      text: "Du kennst dich aus, aber ganz oben auf dem roten Teppich der Reality-Welt stehst du noch nicht. Ein bisschen mehr 'Ich bin ein Star' und 'Are You The One' und du bist startklar für die Profi-Stufe."
+    };
+  }
+  if(pct >= 20){
+    return {
+      title: "Trash-TV-Frischling",
+      text: "Da war wohl mehr Netflix als Dschungelcamp im Spiel! Kein Drama — schnapp dir eine Tüte Chips, schalt RTL2 ein und komm in ein paar Wochen wieder."
+    };
+  }
+  return {
+    title: "Kompletter Reality-Neuling",
+    text: "Du hast offenbar noch nie eine Sekunde Trash-TV gesehen — und irgendwie muss man dich dafür fast beneiden. Zeit für einen Crashkurs: Dschungelcamp, Sommerhaus und Container warten auf dich!"
+  };
+}
+
+function renderResult(){
+  const total = state.order.length;
+  const pct = Math.round((state.score / total) * 100);
+  const verdict = getVerdict(pct);
+
+  app.innerHTML = `
+    <div class="result-stamp">${pct}%</div>
+    <div class="score-line">Du hast ${state.score} von ${total} Sternchen erkannt (${state.level === "easy" ? "Anfänger" : "Profi"}-Modus)</div>
+    <div class="result-title">${verdict.title}</div>
+    <p class="result-text">${verdict.text}</p>
+
+    <div class="recap">
+      ${state.results.map(r => `
+        <div class="recap-item">
+          <span class="dot ${r.ok ? "ok" : "no"}">${r.ok ? "✓" : "✕"}</span>
+          <div>
+            <div class="who">${r.name}</div>
+            ${!r.ok ? `<div class="given">Deine Antwort: ${r.given || "–"}</div>` : ``}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <button class="big-btn" id="restartBtn">Nochmal spielen</button>
+    <button class="ghost-btn" id="changeLevelBtn">Andere Stufe wählen</button>
+  `;
+
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    const lvl = state.level;
+    state.order = shuffle(CELEBS.map((_, i) => i));
+    state.index = 0;
+    state.score = 0;
+    state.results = [];
+    state.level = lvl;
+    renderQuestion();
+  });
+
+  document.getElementById("changeLevelBtn").addEventListener("click", renderStart);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderStart();
+</script>
+</body>
+</html>
